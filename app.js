@@ -4,9 +4,49 @@ const app = {
   timer: null,
   timeLeft: 0,
   progress: JSON.parse(localStorage.getItem('mobil_progress')) || {},
+  soundEnabled: JSON.parse(localStorage.getItem('mobil_sound')) !== false,
+  audioCtx: null,
   
   init() {
+    this.initAudio();
     this.renderHome();
+  },
+
+  initAudio() {
+    this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    this.updateSoundBtn();
+  },
+
+  playTone(freq, type, duration, vol = 0.1) {
+    if (!this.soundEnabled || !this.audioCtx) return;
+    if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
+    const osc = this.audioCtx.createOscillator();
+    const gain = this.audioCtx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, this.audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, this.audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, this.audioCtx.currentTime + duration);
+    osc.connect(gain); gain.connect(this.audioCtx.destination);
+    osc.start(); osc.stop(this.audioCtx.currentTime + duration);
+  },
+
+  playSound(type) {
+    switch(type) {
+      case 'click': this.playTone(800, 'sine', 0.1, 0.05); break;
+      case 'success': this.playTone(600, 'sine', 0.1); setTimeout(() => this.playTone(900, 'sine', 0.2), 100); break;
+      case 'fail': this.playTone(300, 'sawtooth', 0.2, 0.05); setTimeout(() => this.playTone(200, 'sawtooth', 0.3, 0.05), 150); break;
+      case 'win': [440, 554, 659, 880].forEach((f, i) => setTimeout(() => this.playTone(f, 'sine', 0.4, 0.1), i * 150)); break;
+    }
+  },
+
+  toggleSound() {
+    this.soundEnabled = !this.soundEnabled;
+    localStorage.setItem('mobil_sound', this.soundEnabled);
+    this.updateSoundBtn(); if (this.soundEnabled) this.playSound('click');
+  },
+
+  updateSoundBtn() {
+    const btn = document.getElementById('btn-sound');
+    if (btn) btn.innerText = this.soundEnabled ? '🔊' : '🔇';
   },
 
   renderHome() {
@@ -37,6 +77,7 @@ const app = {
   },
 
   showView(id) {
+    this.playSound('click');
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     window.scrollTo(0,0);
@@ -59,11 +100,32 @@ const app = {
         <div class="q-card" style="line-height:1.8; font-size:1.1rem; border-left:4px solid var(--accent);">
           ${this.activeExam.summary}
         </div>
+        
         <div style="text-align:center; margin-top:2rem;">
           <button class="btn" onclick="app.startStudy()">📚 ÇALIŞMAYA BAŞLA</button>
         </div>
       </div>
     `;
+    this.showView('view-content');
+  },
+
+  startOpenEnded() {
+    const c = document.getElementById('content-container');
+    const qs = this.activeExam.openEndedQuestions || [];
+    
+    if(qs.length === 0) {
+      c.innerHTML = `<div class="game-container"><h3 style="text-align:center;">Bu ünite için açık uçlu soru bulunamadı.</h3></div>`;
+      return;
+    }
+
+    c.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2.5rem; flex-wrap:wrap;">
+          <h2 style="color:var(--accent); margin:0;">${this.activeExam.title} / Açık Uçlu Sınav</h2>
+          <button class="btn btn-secondary" style="padding:0.7rem 1.2rem; font-size:0.7rem;" onclick="app.printOpenEnded()">🖨️ PDF İNDİR</button>
+      </div>
+      ${qs.map((q, i) => `<div class="q-card" style="margin-bottom:2rem;"><div class="q-num">SORU ${i+1}</div><p class="q-text" style="font-weight:bold; font-size:1.1rem; margin-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:10px;">${q.q}</p><p class="a-text" style="color:var(--accent); line-height:1.6; font-size:1.05rem;"><strong style="color:var(--text);">Cevap:</strong> ${q.a}</p></div>`).join('')}
+    `;
+    this.saveProgress('test');
     this.showView('view-content');
   },
 
@@ -86,7 +148,6 @@ const app = {
     this.showView('view-content');
     if(type === 'tf') this.playTF();
     else if(type === 'word') this.playWord();
-    else if(type === 'test') this.playTest();
     else if(type === 'time') this.playTime();
   },
 
@@ -98,7 +159,7 @@ const app = {
     c.innerHTML = `<div class="game-container"><h3>Doğru mu Yanlış mı?</h3><div class="q-card"><p class="q-text">${q.q}</p><p class="a-text" style="color:var(--accent)">Cevap: ${ans}</p></div><div style="display:flex; gap:1rem; justify-content:center; margin-top:2rem;"><button class="btn" onclick="app.checkTF(true, ${ans === q.a})">DOĞRU</button><button class="btn btn-secondary" onclick="app.checkTF(false, ${ans === q.a})">YANLIŞ</button></div></div>`;
   },
 
-  checkTF(p, c) { if(p === c) { this.score++; this.playTF(); } else this.endGame('Ups!', `Puanın: ${this.score}`); },
+  checkTF(p, c) { if(p === c) { this.playSound('success'); this.score++; this.playTF(); } else { this.playSound('fail'); this.endGame('Ups!', `Puanın: ${this.score}`); } },
 
   playWord() {
     const q = this.activeExam.questions[Math.floor(Math.random()*this.activeExam.questions.length)];
@@ -109,13 +170,15 @@ const app = {
   },
 
   guess(l, w, b) {
+    this.playSound('click');
     b.classList.add('used');
     const box = document.getElementById('word-box');
     let curr = box.innerText.split('');
     let found = false;
     w.split('').forEach((c, i) => { if(c === l) { curr[i] = l; found = true; } });
     box.innerText = curr.join('');
-    if(!curr.includes('_')) { this.saveProgress('game'); this.endGame('Mükemmel!', `Kelime: ${w}`); this.triggerConfetti(); }
+    if(!curr.includes('_')) { this.playSound('win'); this.saveProgress('game'); this.endGame('Mükemmel!', `Kelime: ${w}`); this.triggerConfetti(); }
+    else if(!w.includes(l)) { this.playSound('fail'); } else { this.playSound('success'); }
   },
 
   playTime() {
@@ -135,13 +198,14 @@ const app = {
     c.innerHTML = `<div class="game-container"><div class="q-card"><p class="q-text">${q.q}</p></div><div style="display:grid; gap:10px; margin-top:1rem;">${opts.map(o => `<button class="btn btn-secondary" onclick="app.checkTimeQ('${o}','${q.a}')">${o}</button>`).join('')}</div></div>`;
   },
 
-  checkTimeQ(p, c) { if(p === c) this.score++; this.nextTimeQ(); },
+  checkTimeQ(p, c) { if(p === c) { this.playSound('success'); this.score++; } else { this.playSound('fail'); } this.nextTimeQ(); },
 
   endGame(t, m) {
     clearInterval(this.timer);
     document.getElementById('game-status').innerText = '';
     const b = document.getElementById('result-body');
     b.innerHTML = `<h2 style="color:var(--primary); margin-bottom:1rem;">${t}</h2><p style="font-size:1.5rem; margin-bottom:2rem;">${m}</p><button class="btn" onclick="app.closeModal()">TEKRAR</button>`;
+    if(t.includes('Mükemmel') || t.includes('Bitti') || t.includes('Süre')) this.playSound('win');
     document.getElementById('modal-result').classList.add('active');
   },
 
@@ -163,7 +227,24 @@ const app = {
 
   printNotes() {
     const a = document.getElementById('print-area');
-    a.innerHTML = `<h1>${this.activeExam.title} Çalışma Kağıdı</h1><p>Hazırlayan: Fatih PATIR</p>${this.activeExam.questions.map(q => `<div style="margin-bottom:15px; border-bottom:1px solid #ddd; padding:10px;"><strong>S: ${q.q}</strong><br>C: ${q.a}</div>`).join('')}`;
+    let html = `<div style="text-align:center"><h1 style="font-family:sans-serif">${this.activeExam.title} - Çalışma Kağıdı</h1><p>Hazırlayan: Fatih PATIR</p></div><hr>`;
+    html += this.activeExam.questions.map(q => `<div style="margin-bottom:15px; border-bottom:1px solid #ddd; padding:10px;"><strong>S: ${q.q}</strong><br>C: ${q.a}</div>`).join('');
+    a.innerHTML = html;
+    window.print();
+  },
+
+  printOpenEnded() {
+    const a = document.getElementById('print-area');
+    let html = `<div style="text-align:center"><h1 style="font-family:sans-serif">${this.activeExam.title} - Açık Uçlu Sınav Soruları</h1><p>Hazırlayan: Fatih PATIR</p></div><hr>`;
+    if(this.activeExam.openEndedQuestions) {
+      html += this.activeExam.openEndedQuestions.map((q, i) => `
+        <div style="margin-bottom:25px; padding:15px; border-bottom:1px solid #eee; font-family:sans-serif;">
+          <strong style="font-size:13pt;">Soru ${i+1}: ${q.q}</strong><br><br>
+          <div style="font-size:12pt; color:#222;"><strong>Cevap:</strong> ${q.a}</div>
+        </div>
+      `).join('');
+    }
+    a.innerHTML = html;
     window.print();
   },
 

@@ -18,6 +18,7 @@
             <div class="search-bar">
                 <input type="text" class="search-input" placeholder="SDK, Activity, SDK..." oninput="app.search(this.value)">
             </div>
+            <button class="icon-btn" id="btn-sound" onclick="app.toggleSound()" style="margin-right: 0.5rem;" title="Sesi Aç/Kapat">🔊</button>
             <button class="icon-btn" onclick="app.toggleTheme()">🌓</button>
         </div>
 
@@ -46,6 +47,11 @@
                     <h3 class="card-title">Hızlı Konu Özeti</h3>
                     <p class="card-desc">Sınav öncesi kilit bilgileri hızlıca tazele.</p>
                 </div>
+                <div class="card glow-card" onclick="app.startOpenEnded()" style="grid-column: 1 / -1; border-color: var(--accent); background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), transparent);">
+                    <span class="card-icon">🧠</span>
+                    <h3 class="card-title">Açık Uçlu Sınav Hazırlık</h3>
+                    <p class="card-desc">Klasik açık uçlu sorularla sınava tam hazır ol.</p>
+                </div>
                 <div class="card glow-card" onclick="app.startStudy()">
                     <span class="card-icon">📚</span>
                     <h3 class="card-title">Ders Notları</h3>
@@ -66,11 +72,7 @@
                     <h3 class="card-title">Kod Tahmin</h3>
                     <p class="card-desc">Gizli yazılım terimlerini bul.</p>
                 </div>
-                <div class="card glow-card" onclick="app.startGame('test')">
-                    <span class="card-icon">📝</span>
-                    <h3 class="card-title">Klasik Test</h3>
-                    <p class="card-desc">Örnek uygulama sınavına katıl.</p>
-                </div>
+
                 <div class="card glow-card" onclick="app.startGame('time')">
                     <span class="card-icon">⏳</span>
                     <h3 class="card-title">Zaman Sınırı</h3>

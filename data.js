@@ -2,7 +2,42 @@ const EXAM_DATA = [
   {
     id: '1-1',
     title: '1. Dönem 1. Sınav',
-    summary: '<b>Geliştirme Ortamı:</b> Android uygulama geliştirmek için JDK ve Android Studio gereklidir. <br><br><b>Değişkenler:</b> Veriler hafızada değişkenler yardımıyla tutulur (int, String, double, boolean). Camel Case isimlendirme standarttır.',
+    summary: `<h3 style="color:var(--primary); margin-top:0;">BÖLÜM 1: Mobil Dünyaya Giriş ve Hazırlık</h3>
+<strong>1. Uygulama Geliştirme Yöntemleri</strong>
+<ul style="margin-top:5px; margin-bottom:15px; padding-left:20px;">
+  <li><b>Native (Yerel):</b> Tek bir işletim sistemine özel (Java/Kotlin). En yüksek performans.</li>
+  <li><b>Cross Platform (Çapraz):</b> Tek kodla birden fazla sistemde (Dart/JS). Orta-yüksek performans.</li>
+</ul>
+<strong>2. Kurulum Laboratuvarı</strong>
+<ul style="margin-top:5px; margin-bottom:15px; padding-left:20px;">
+  <li><b>JDK:</b> Kod derlemek için gerekli "araç çantası".</li>
+  <li><b>JRE:</b> Sadece yazılmış Java programlarını "çalıştırmak" içindir.</li>
+  <li><b>Android Studio & SDK:</b> Kod yazdığımız editör (Studio) ve kütüphanelerin (SDK) toplamı.</li>
+  <li><b>AVD:</b> Telefon olmadan bilgisayarda test yapmayı sağlayan sanal cihazdır.</li>
+</ul>
+<div style="background:var(--secondary); color:#fff; padding:10px; border-radius:5px; margin-bottom:15px; border-left:4px solid var(--accent);">
+  <i>⚠️ Sınavda Çıkabilir!</i> Kurulumdan sonra Ortam Değişkenlerini (PATH) düzenlemek Java komutlarını her yerden tanımak için kritiktir. Kurulum yollarında Türkçe karakter kullanılmamalıdır.
+</div>
+<strong>3. Benzetme Köşesi (Mutfak)</strong>
+<ul style="margin-top:5px; margin-bottom:15px; padding-left:20px;">
+  <li><b>Android Studio:</b> Mutfağın kendisidir.</li>
+  <li><b>JDK:</b> Bıçak seti, ocak vb. temel araçlardır.</li>
+  <li><b>SDK:</b> Hazır gelen malzemelerdir (un, tuz vb. kütüphaneler).</li>
+</ul>
+<strong>4. Activity Yaşam Döngüsü</strong>
+<ol style="margin-top:5px; margin-bottom:15px; padding-left:20px;">
+  <li><b>onCreate():</b> Hazırlık yapılır.</li>
+  <li><b>onStart():</b> Görünür hale gelir.</li>
+  <li><b>onResume():</b> Etkileşim başlar.</li>
+  <li><b>onPause():</b> Arka plana düşer.</li>
+  <li><b>onDestroy():</b> Sayfa bellekten silinir.</li>
+</ol>
+<strong>5. Dosya Yapısı</strong>
+<ul style="margin-top:5px; margin-bottom:15px; padding-left:20px;">
+  <li><b>AndroidManifest.xml:</b> Uygulamanın kimlik kartı ve izinleridir.</li>
+  <li><b>java:</b> Mantık kodları (Java dosyaları).</li>
+  <li><b>res (Resources):</b> Tasarım deposu (drawable: resimler, layout: XML tasarımları, values: renk/metin/temalar).</li>
+</ul>`,
     questions: [
       { q: "Değişkenin dört özelliği nedir?", a: "Türü, adı, değeri ve adresi." },
       { q: "Sabit değişkenler nasıl tanımlanır?", a: "Başına 'final' anahtar kelimesi getirilerek." },
@@ -36,12 +71,54 @@ const EXAM_DATA = [
       { front: "|| Operatörü", back: "'Veya' mantıksal operatörü." },
       { front: "Logcat", back: "Hata mesajlarını izleme paneli." },
       { front: "breakpoint", back: "Kodun belirli bir satırda durdurulması." }
+    ],
+    openEndedQuestions: [
+      { q: "Android uygulama geliştirmek için gerekli olan JDK ve Android Studio'nun görevlerini açıklayınız.", a: "JDK, Java kodlarının derlenmesi için gerekli geliştirme paketidir; Android Studio ise kod yazma, tasarım yapma ve emülatör yönetimi sunan resmi IDE (tümleşik geliştirme ortamı) yazılımıdır." },
+      { q: "Android SDK içerisinde yer alan 'API düzeyi' kavramının uygulama uyumluluğu üzerindeki etkisini açıklayınız.", a: "API düzeyi düştükçe uygulamanın çalışacağı cihaz sayısı artar ancak özellikler azalır; API düzeyi yükseldikçe özellikler artar fakat kapsanan cihaz sayısı azalır." },
+      { q: "Java'nın 'Strongly Typed' (kesin yazılmış) bir dil olmasının değişken tanımlama üzerindeki etkisi nedir?", a: "Değişkenin oluşturulması sırasında türünün (int, String vb.) tanımlanması zorunludur ve bu tür daha sonra değiştirilemez." },
+      { q: "Değişkenlerin sahip olduğu dört temel özellik nedir?", a: "Değişkenin türü, adı, değeri ve adresi (hafızadaki yeri) olmak üzere dört özelliği bulunur." },
+      { q: "'Camel Case' isimlendirme kuralını bir örnekle açıklayınız.", a: "İlk harf küçük, diğer sözcüklerin ilk harfi büyük olacak şekilde yazılır; örneğin: ogrenciAdiSoyadi." },
+      { q: "Sabit (Constant) nedir ve Java'da hangi anahtar kelime ile tanımlanır?", a: "Program boyunca değeri hiç değişmeyen değişkenlere denir ve final anahtar kelimesi ile tanımlanır." },
+      { q: "x = 10; y = 3; ise x % y işleminin sonucu nedir ve bu operatörün adı nedir?", a: "Sonuç 1'dir. Bu operatörün adı 'Mod Alma' (kalanı bulma) operatörüdür." },
+      { q: "Mantıksal operatörlerden olan '&&' (Ve) operatörünün çalışma mantığını açıklayınız.", a: "Bağlanan her iki koşul da doğru (true) olduğu sürece true sonucunu üretir; koşullardan biri bile yanlışsa sonuç false olur." },
+      { q: "Logcat aracının bir Android geliştiricisi için önemi nedir?", a: "Çalışma zamanında uygulama ile ilgili çıktıları, hata mesajlarını ve geliştiricinin eklediği etiketli mesajları izlemeye yarar." },
+      { q: "'if' karar yapısının temel işleyişini açıklayınız.", a: "Belirlenen şart sağlanıyorsa (sonuç true ise) blok içindeki kodlar çalıştırılır; sağlanmıyorsa (false ise) blok atlanır." }
     ]
   },
   {
     id: '1-2',
     title: '1. Dönem 2. Sınav',
-    summary: '<b>Karar ve Kontrol:</b> Programın akışını if, else ve switch-case yapıları belirler. <br><br><b>OOP Temelleri:</b> Nesne Tabanlı Programlama (OOP), gerçek hayatı kodlamaya yansıtır. Sınıf kalıptır, nesne üretilen örnektir.',
+    summary: `<h3 style="color:var(--primary); margin-top:0;">BÖLÜM 2: Ekran Tasarımı ve Temel Programlama</h3>
+<strong>1. Görünüm Yerleştirme (Layouts)</strong>
+<ul style="margin-top:5px; margin-bottom:15px; padding-left:20px;">
+  <li><b>LinearLayout:</b> Tren vagonları gibi elemanları alt alta veya yan yana hizalar.</li>
+  <li><b>RelativeLayout:</b> Elemanları birbirine veya ekrana göre konumlandırır.</li>
+  <li><b>ConstraintLayout:</b> Nesneleri esnek iplerle bağlar; en modern ve esnek yapıdır.</li>
+</ul>
+<strong>2. Temel Görünüm Sınıfları (UI Elements)</strong>
+<ul style="margin-top:5px; margin-bottom:15px; padding-left:20px;">
+  <li><b>TextView:</b> Sadece bilgi okumak içindir.</li>
+  <li><b>EditText:</b> Kullanıcıdan veri (şifre, isim vb.) almak içindir.</li>
+  <li><b>Button:</b> Tıklama olaylarını tetikler.</li>
+  <li><b>CheckBox:</b> Birden fazla seçim yapılabilen onay kutusudur.</li>
+  <li><b>ProgressBar:</b> İşlemin devam ettiğini gösteren çubuktur.</li>
+</ul>
+<strong>3. Değişkenler (Market Rafı)</strong>
+<p style="margin-top:5px;">Değişkenler marketteki etiketli kutular gibidir:</p>
+<ul style="margin-top:5px; margin-bottom:15px; padding-left:20px;">
+  <li><b>int:</b> Sadece tam sayı (Kutunun içine kaç elma sığar?).</li>
+  <li><b>String:</b> Metin dizileri (Kutunun üzerindeki marka adı).</li>
+  <li><b>boolean:</b> İki ihtimal (Kutu dolu mu? True/False).</li>
+</ul>
+<strong>4. Operatörler ve Örnek Kod</strong>
+<pre style="background:#222; color:#0f0; padding:10px; border-radius:5px; overflow-x:auto; margin-bottom:15px; font-size: 0.9em;">
+int not = 85;
+if (not >= 50 && not <= 100) {
+    Log.d("Sonuç", "Başarılı");
+}</pre>
+<div style="background:var(--secondary); color:#fff; padding:10px; border-radius:5px; margin-bottom:15px; border-left:4px solid var(--accent);">
+  <i>⚠️ Sınavda Çıkabilir!</i> Logcat, uygulamanın kara kutusudur. Kod çalışırken arka planda dönen hatalar, mesajlar buradan izlenir. "Uygulama durdu" sorunu için ilk bakılacak yerdir.
+</div>`,
     questions: [
       { q: "while ile do-while farkı nedir?", a: "while şartı önce kontrol eder, do-while kodu en az bir kez çalıştırıp sonra kontrol eder." },
       { q: "DRY prensibinin amacı nedir?", a: "Kod tekrarını önlemek (Don't Repeat Yourself)." },
@@ -75,12 +152,50 @@ const EXAM_DATA = [
       { front: "Getter/Setter", back: "Kapsüllenmiş veriyi alma/değiştirme metotları." },
       { front: "Kalıtım", back: "Bir sınıfın özelliklerini diğerine aktarması." },
       { front: "extends", back: "Kalıtım yapmak için kullanılır." }
+    ],
+    openEndedQuestions: [
+      { q: "while döngüsü ile do-while döngüsü arasındaki en temel fark nedir?", a: "while döngüsü önce şartı kontrol eder, şart sağlanmazsa hiç çalışmayabilir; do-while döngüsü ise kodu en az bir kez çalıştırdıktan sonra şartı kontrol eder." },
+      { q: "Yazılım dünyasındaki DRY (Don’t Repeat Yourself) prensibinin amacı nedir?", a: "Kod tekrarını önleyerek kodun daha yönetilebilir ve hata payının daha az olmasını sağlamaktır." },
+      { q: "Bir metodun geriye değer döndürmediğini belirtmek için hangi anahtar kelime kullanılır?", a: "Geri dönüş tipi olarak void anahtar kelimesi kullanılır." },
+      { q: "Nesne Tabanlı Programlamada (OOP) 'Sınıf' (Class) kavramını bir benzetme ile açıklayınız.", a: "Sınıflar, nesneleri oluşturmak için kullanılan şablonlardır; örneğin bir ev planı sınıftır, o plana bakılarak inşa edilen gerçek evler ise nesnelerdir." },
+      { q: "'Kapsülleme' (Encapsulation) kavramının iki temel adımı nedir?", a: "1. Sınıf özelliklerini private yaparak erişime kapatmak, 2. Bu özelliklere erişmek için public Getter ve Setter metotları tanımlamaktır." },
+      { q: "'Yapıcı Metotlar' (Constructors) ne zaman çalışır ve en temel özellikleri nelerdir?", a: "Yeni bir nesne oluşturulduğunda otomatik çalışırlar; sınıf ile aynı isme sahiptirler ve geri dönüş tipleri yoktur." },
+      { q: "'Kalıtım' (Inheritance) nedir ve hangi anahtar kelime ile gerçekleştirilir?", a: "Bir sınıfın özellik ve metotlarını başka bir sınıfa aktarmasıdır; extends anahtar kelimesi ile yapılır." },
+      { q: "'Çokbiçimlilik' (Polymorphism) kavramını 'Asker' örneği üzerinden açıklayınız.", a: "Tek bir eylemin farklı şekillerde yapılmasıdır; örneğin 'Ateş Et' emri verildiğinde piyadenin tüfekle, tankçının tankla ateş etmesi gibi." },
+      { q: "Dizilerin (Array) boyutu ve indis numaralarıyla ilgili temel kurallar nelerdir?", a: "Dizilerin boyutu oluşturulduktan sonra sabittir, değiştirilemez; indis numaraları ise her zaman 0'dan başlar." },
+      { q: "ArrayList yapısını standart dizilerden ayıran en önemli özellik nedir?", a: "ArrayList dinamik bir yapıdır; çalışma zamanında istenilen sayıda öge eklenebilir veya silinebilir, boyutu esnektir." }
     ]
   },
   {
     id: '2-1',
     title: '2. Dönem 1. Sınav',
-    summary: '<b>Activity:</b> Android ekranlarını temsil eder ve bir yaşam döngüsüne sahiptir. <br><br><b>Arayüz:</b> XML dosyalarıyla tasarlanır. Intent, ekranlar arası geçiş ve veri taşıma için kullanılır.',
+    summary: `<h3 style="color:var(--primary); margin-top:0;">BÖLÜM 3: Karar Yapıları, Döngüler ve NYP</h3>
+<strong>1. Karar ve Döngü Yapıları (Yol Ayırımı)</strong>
+<ul style="margin-top:5px; margin-bottom:15px; padding-left:20px;">
+  <li><b>if-else:</b> Bir şart varsa kullanılır (Şifre doğruysa gir, değilse hata ver).</li>
+  <li><b>switch-case:</b> Çok fazla seçenek varsa (Haftanın 7 günü gibi) kullanılır.</li>
+  <li><b>for:</b> Tur sayısı belliyse (10 kez ekrana yaz).</li>
+  <li><b>while:</b> Şart sağlandığı sürece dön (Kullanıcı çıkış yapmadığı sürece bekle).</li>
+</ul>
+<strong>2. Benzetme Köşesi (Kurabiye Kalıbı)</strong>
+<ul style="margin-top:5px; margin-bottom:15px; padding-left:20px;">
+  <li><b>Sınıf (Class):</b> Kurabiye kalıbıdır. Kurabiyenin şekli ve boyutunu belirler.</li>
+  <li><b>Nesne (Object):</b> O kalıptan çıkmış, elimizle tutabildiğimiz gerçek kurabiyedir.</li>
+  <li><b>Fields (Özellikler):</b> Kurabiyenin malzemesi, rengi.</li>
+  <li><b>Methods (Eylemler):</b> Kurabiyenin yenmesi, ufalanması (Kodun yaptığı işler).</li>
+</ul>
+<strong>3. OOP (Nesne Yönelimli Programlama) Temelleri</strong>
+<ul style="margin-top:5px; margin-bottom:15px; padding-left:20px;">
+  <li><b>Kapsülleme (Encapsulation):</b> Verileri private yaparak korumaya almaktır.</li>
+  <li><b>Getter / Setter:</b> Korunan verilere ulaşan "Güvenlik Görevlileri"dir.</li>
+  <li><b>Kalıtım (Inheritance):</b> Bir sınıfın özelliklerini alt sınıfa aktarmasıdır (miras).</li>
+  <li><b>Çokbiçimlilik (Polymorphism):</b> Aynı metodun farklı sınıflarda farklı işler yapabilmesidir (Tüfekle veya tankla ateş et vb.).</li>
+</ul>
+<strong>4. Diziler: Otobüs vs. Tren</strong>
+<ul style="margin-top:5px; margin-bottom:15px; padding-left:20px;">
+  <li><b>Array (Sabit Dizi):</b> Koltuk sayısı belli olan otobüstür. Sonradan koltuk eklenmez.</li>
+  <li><b>ArrayList (Dinamik Liste):</b> Ucu açık trendir, ihtiyaç oldukça vagon eklenebilir.</li>
+</ul>`,
     questions: [
       { q: "Activity ilk açıldığında hangi metot çalışır?", a: "onCreate()" },
       { q: "Aktiviteler arası geçiş hangi sınıfla yapılır?", a: "Intent" },
@@ -114,12 +229,65 @@ const EXAM_DATA = [
       { front: "values", back: "Renk ve metin sabitlerinin klasörü." },
       { front: "onCreateView()", back: "Fragment arayüzünün oluşturulduğu yer." },
       { front: "onResume()", back: "Uygulama kullanıcıyla etkileşime geçtiğinde çalışır." }
+    ],
+    openEndedQuestions: [
+      { q: "AndroidManifest.xml dosyasının bir Android projesindeki görevi nedir?", a: "Uygulamanın versiyon numarası, paket ismi, izinleri ve hangi aktivitenin ana ekran (LAUNCHER) olacağı gibi temel yapılandırma bilgilerini tutar." },
+      { q: "Android projelerindeki res/values klasörü altında bulunan strings.xml ve colors.xml dosyaları ne amaçla kullanılır?", a: "Proje içinde kullanılan metin sabitlerini (strings) ve renk değerlerini (colors) 'Anahtar-Değer' mantığıyla tutarak merkezi yönetim sağlar." },
+      { q: "View Binding yapısı neden tercih edilir?", a: "Kullanıcı arayüzündeki bileşenleri findViewById() kullanmadan, daha güvenli ve hızlı bir şekilde topluca bir sınıfta toplamak için kullanılır." },
+      { q: "Bir Activity'nin yaşam döngüsündeki onCreate() ve onDestroy() evrelerini açıklayınız.", a: "onCreate() activity ilk oluşturulduğunda çalışır; onDestroy() ise activity sistem tarafından tamamen yok edilmeden hemen önce çağrılır." },
+      { q: "Intent nedir ve hangi durumlarda kullanılır?", a: "Aktiviteler arası geçişi, veri iletişimini veya başka uygulamalarla (örneğin galeriye gitmek) etkileşimi sağlayan nesnedir." },
+      { q: "Arayüz tasarımında kullanılan ConstraintLayout yerleşiminin en önemli özelliği nedir?", a: "Görünümleri birbirine ve ekran sınırlarına bağlayarak (kısıtlayarak) farklı ekran boyutlarına uygun esnek tasarımlar yapmayı sağlar." },
+      { q: "Tasarımda kullanılan wrap_content ve match_parent değerlerinin farkını yazınız.", a: "wrap_content içeriği kadar alan kaplar; match_parent ise içinde bulunduğu kabın (parent) tamamına yayılır." },
+      { q: "Uygulamada resim göstermek için kullanılan bileşen hangisidir ve resim kaynağı hangi nitelikle belirtilir?", a: "ImageView bileşeni kullanılır; resim kaynağı android:src niteliği ile (genellikle drawable klasöründen) belirtilir." },
+      { q: "Activity'ler arası veri taşırken kullanılan Serializable yönteminin mantığı nedir?", a: "Farklı türdeki verilerin veya nesnelerin bir paket haline getirilerek aktiviteler arasında taşınmasını sağlar." },
+      { q: "Fragment yapısının mobil uygulamalar için sağladığı avantaj nedir?", a: "Bir Activity içinde birden fazla parçalı ekran yapısı oluşturmayı ve bu parçaların (modüllerin) farklı yerlerde tekrar kullanılmasını sağlar." }
     ]
   },
   {
     id: '2-2',
     title: '2. Dönem 2. Sınav',
-    summary: '<b>Veri Saklama:</b> SharedPreferences (basit), SQLite (yerel tablo) ve Firebase (uzak bulut) kullanılır. <br><br><b>Sistem Dinleyicileri:</b> BroadcastReceiver sistem mesajlarını yakalar. Uygulama markete AAB/APK olarak yüklenir.',
+    summary: `<h3 style="color:var(--primary); margin-top:0;">BÖLÜM 4: Gelişmiş Uygulama Mimarisi ve Yayınlama</h3>
+<strong>1. Veri Yönetimi: Cüzdan ve Banka Kasası</strong>
+<ul style="margin-top:5px; margin-bottom:15px; padding-left:20px;">
+  <li><b>SharedPreferences:</b> Küçük verileri tutan "Cüzdan"dır (tema, beni hatırla vb.).</li>
+  <li><b>SQL / Firestore:</b> Binlerce kaydı düzenli tutan devasa "Banka Kasaları"dır.</li>
+</ul>
+<strong>2. Gelişmiş Bileşenler</strong>
+<ul style="margin-top:5px; margin-bottom:15px; padding-left:20px;">
+  <li><b>View Binding:</b> XML tasarımını kodla güvenli bir şekilde bağlar.</li>
+  <li><b>Fragments:</b> Tekrar kullanılabilir "küçük ekran parçaları"dır.</li>
+  <li><b>BroadcastReceiver:</b> Sistem sinyallerini dinleyen "Telsiz"dir.</li>
+  <li><b>Services:</b> İşleri arka planda kullanıcı görmeden yapan çalışanlardır.</li>
+  <li><b>Sensörler:</b> Cihazın dünyayı hissettiği duyu organlarıdır (ivmeölçer vs.).</li>
+</ul>
+<strong>3. Uygulama Yayınlama Süreci</strong>
+<ol style="margin-top:5px; margin-bottom:15px; padding-left:20px;">
+  <li><b>Paketleme:</b> Kod/görseller .apk veya .aab formatına dönüştürülür.</li>
+  <li><b>Manifest Kontrolü:</b> İzin/kimlik bilgileri onayı.</li>
+  <li><b>Geliştirici Hesabı:</b> Play Console dükkanı açılır.</li>
+</ol>
+<strong>4. Kritik Kod Analizi: Sensör Kontrolü</strong>
+<pre style="background:#222; color:#0f0; padding:10px; border-radius:5px; overflow-x:auto; margin-bottom:15px; font-size:0.85em;">
+SensorManager yonetici = (SensorManager) getSystemService(SENSOR_SERVICE);
+Sensor ivmeOlcer = yonetici.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+yonetici.registerListener(this, ivmeOlcer, SensorManager.SENSOR_DELAY_NORMAL);</pre>
+
+<div style="background:var(--secondary); color:#fff; padding:15px; border-radius:5px; margin-top:20px; border-left:4px solid var(--accent);">
+  <h4 style="margin-top:0; margin-bottom:10px; color:var(--accent);">EK: Sınav Öncesi Hızlı Kontrol Listesi</h4>
+  <p style="margin-bottom:5px;">Sınav kağıdını teslim etmeden önce 10 terim:</p>
+  <ul style="margin-top:5px; margin-bottom:0; padding-left:20px; font-size:0.9em; line-height:1.4;">
+    <li><b>Activity:</b> Görsel ekran.</li>
+    <li><b>SDK:</b> Hazır kütüphane seti.</li>
+    <li><b>Intent:</b> Niyet / Mesajcı yapısı.</li>
+    <li><b>XML:</b> Ekran tasarım dili.</li>
+    <li><b>Layout:</b> Bileşen yerleşim düzeni.</li>
+    <li><b>Class:</b> Nesne oluşturma şablonu.</li>
+    <li><b>Object:</b> Sınıftan türetilen canlı örnek.</li>
+    <li><b>JSON:</b> Hafif veri aktarım formatı.</li>
+    <li><b>API:</b> İki yazılımı konuşturan arayüz.</li>
+    <li><b>Gradle:</b> Projeyi derleyen/paketleyen sistem.</li>
+  </ul>
+</div>`,
     questions: [
       { q: "Basit verileri saklamak için ne kullanılır?", a: "SharedPreferences" },
       { q: "Firestore'da tablo yerine ne kullanılır?", a: "Koleksiyon (Collection)." },
@@ -153,6 +321,18 @@ const EXAM_DATA = [
       { front: "Gizlilik Politikası", back: "Market için zorunlu yasal belge." },
       { front: "Signed APK", back: "Dijital imzalı güvenli paket." },
       { front: "Developer Fee", back: "Play Console için ödenen $25 ücret." }
+    ],
+    openEndedQuestions: [
+      { q: "Android 6.0 (API 23) ve sonrasında 'Tehlikeli İzinler' (Dangerous Permissions) için süreç nasıl işler?", a: "Bu izinlerin sadece manifest dosyasında belirtilmesi yetmez; uygulama çalışırken (runtime) kullanıcıdan onay alınması şarttır." },
+      { q: "SharedPreferences hangi tür verileri saklamak için uygundur?", a: "Kullanıcı adı, tema tercihi veya uygulama ayarları gibi basit 'Anahtar-Değer' çiftlerini saklamak için uygundur." },
+      { q: "Yerel bir veri tabanı oluşturmak için hangi metot kullanılır ve veri tabanı üzerinde nasıl gezinti yapılır?", a: "openOrCreateDatabase metodu ile veri tabanı oluşturulur; veriler üzerinde Cursor nesnesi ile gezinti yapılır." },
+      { q: "SQL'deki SELECT komutu ile WHERE yan cümlesinin görevi nedir?", a: "SELECT verileri listeler; WHERE ise bu listelemeyi belirli bir şarta (örneğin id=3 olanlar) göre filtreler." },
+      { q: "Firebase Firestore veri tabanının ilişkisel veri tabanlarından temel farkı nedir?", a: "Firestore bir NoSQL veri tabanıdır; verileri tablolar yerine 'Koleksiyon' ve 'Doküman' yapıları içinde hiyerarşik olarak tutar." },
+      { q: "BroadcastReceiver (Yayın Alıcı) hangi amaçla kullanılır?", a: "İşletim sisteminden gelen (pil düşük, SMS geldi, uçak modu değişti vb.) veya uygulamalar arası gönderilen sistem mesajlarını dinlemek için kullanılır." },
+      { q: "'Ön Plan Servisi' (Foreground Service) ile 'Arka Plan Servisi' arasındaki fark nedir?", a: "Ön plan servisleri, kullanıcıya bir bildirim (Notification) göstererek 'ben çalışıyorum' bilgisini verir ve sistem tarafından kolay kolay kapatılmaz; arka plan servisleri ise kullanıcı fark etmeden çalışır." },
+      { q: "WorkManager kullanırken belirlenebilen 'Kısıtlamalar' (Constraints) nelerdir?", a: "Cihazın şarjda olması, internete bağlı olması veya bataryasının düşük olmaması gibi görevin çalışması için gereken şartlardır." },
+      { q: "Cihazın üzerindeki ışık şiddetini ölçmek için hangi sensör tipi kullanılır?", a: "Sensor.TYPE_LIGHT (Işık Sensörü) kullanılır." },
+      { q: "Bir mobil uygulamayı Google Play'de yayınlamadan önce 'İmzalı Paket' (Signed Bundle/APK) oluşturmanın önemi nedir?", a: "Uygulamanın geliştiriciye ait olduğunu doğrulamak, güvenliği sağlamak ve markete yükleme şartını yerine getirmek için zorunludur." }
     ]
   }
 ];
